@@ -1,6 +1,6 @@
 # Packages and creates a GitHub Release. Runs ONLY when a v* tag is pushed, and only after the tests pass.
 # A tag containing "beta" or "alpha" is released as a pre-release. CurseForge, Wago and WoWInterface uploads are
-# disabled (-p 0 -w 0 -a 0) until store publishing is set up.
+# Wago and WoWInterface uploads disabled (-w 0 -a 0); CurseForge enabled.
 name: Package and release
 
 on:
@@ -30,11 +30,12 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}   # packager@v2 reads GITHUB_OAUTH
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0   # full history for the changelog
-      - name: Package (GitHub release only)
+      - name: Package (GitHub + CurseForge)
         uses: BigWigsMods/packager@v2
         with:
-          args: -p 0 -w 0 -a 0
+          args: -w 0 -a 0
