@@ -1,0 +1,3 @@
+local _, N = ...
+N.title = "World of Whatever"
+N.tagline = "No plans? Roll with it."

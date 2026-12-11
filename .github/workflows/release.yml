@@ -1,0 +1,40 @@
+# Packages and creates a GitHub Release. Runs ONLY when a v* tag is pushed, and only after the tests pass.
+# A tag containing "beta" or "alpha" is released as a pre-release. CurseForge, Wago and WoWInterface uploads are
+# disabled (-p 0 -w 0 -a 0) until store publishing is set up.
+name: Package and release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write   # lets the packager create the GitHub release
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leafo/gh-actions-lua@v11
+        with:
+          luaVersion: "5.1.5"
+      - uses: leafo/gh-actions-luarocks@v5
+      - name: Install luacheck
+        run: luarocks install luacheck
+      - name: Syntax and lint
+        run: sh tests/run.sh
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}   # packager@v2 reads GITHUB_OAUTH
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history for the changelog
+      - name: Package (GitHub release only)
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -p 0 -w 0 -a 0

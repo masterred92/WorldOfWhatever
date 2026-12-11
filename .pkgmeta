@@ -1,0 +1,10 @@
+# BigWigsMods/packager config. GitHub Releases only for now; CurseForge and Wago uploads are disabled in release.yml.
+package-as: WorldOfWhatever
+
+ignore:
+  - tests
+  - .luacheckrc
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown

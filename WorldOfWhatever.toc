@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: World of Whatever
+## Notes: Character-aware adventure roulette and achievements.
+## Author: Kenny
+## Version: 0.1.0-beta
+## SavedVariables: WorldOfWhateverDB
+## X-License: MIT
+## X-Website: https://github.com/masterred92/WorldOfWhatever
+## X-Category: Miscellaneous
+Init.lua
+Common.lua
+Activities.lua
+Main.lua
+UI.lua
+View.lua
