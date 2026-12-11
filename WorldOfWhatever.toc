@@ -1,4 +1,5 @@
 ## Interface: 16001
+## X-Curse-Project-ID: 1866941
 ## Title: World of Whatever
 ## Notes: Character-aware adventure roulette and achievements.
 ## Author: Kenny
